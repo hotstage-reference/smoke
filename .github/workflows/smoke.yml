@@ -1,0 +1,52 @@
+# Smoke test for the reference organisation (Hotstage unit P0-14).
+# Dispatched by hand only; prints what each GitHub-hosted runner reports.
+name: smoke
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print the operating system
+        run: |
+          echo "RUNNER_OS=$RUNNER_OS RUNNER_ARCH=$RUNNER_ARCH"
+          uname -a
+      - name: Print the image and runner environment
+        run: |
+          echo "ImageOS=$ImageOS"
+          echo "ImageVersion=$ImageVersion"
+          echo "RUNNER_ENVIRONMENT=$RUNNER_ENVIRONMENT"
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - name: Print the operating system
+        run: |
+          echo "RUNNER_OS=$RUNNER_OS RUNNER_ARCH=$RUNNER_ARCH"
+          uname -a
+      - name: Print the image and runner environment
+        run: |
+          echo "ImageOS=$ImageOS"
+          echo "ImageVersion=$ImageVersion"
+          echo "RUNNER_ENVIRONMENT=$RUNNER_ENVIRONMENT"
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - name: Print the operating system
+        run: |
+          echo "RUNNER_OS=$RUNNER_OS RUNNER_ARCH=$RUNNER_ARCH"
+          uname -a
+      - name: Print the image and runner environment
+        run: |
+          echo "ImageOS=$ImageOS"
+          echo "ImageVersion=$ImageVersion"
+          echo "RUNNER_ENVIRONMENT=$RUNNER_ENVIRONMENT"
